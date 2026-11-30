@@ -12,6 +12,7 @@
         .hero-bg { background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%); }
         .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        html { scroll-padding-top: 80px; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-200">
@@ -28,16 +29,8 @@
                 <a href="#experience" class="hover:text-blue-400">Experience</a>
                 <a href="#skills" class="hover:text-blue-400">Skills</a>
                 <a href="#projects" class="hover:text-blue-400">Projects</a>
-            </div>
-            <div class="flex gap-3">
-                <a href="Resume.pdf" download="Dhinesh_K_Resume.pdf"
-                   class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl flex items-center gap-2">
-                    <i class="fas fa-download"></i> Resume
-                </a>
-                <a href="mailto:dhineshkannan6543@gmail.com" 
-                   class="px-6 py-2.5 bg-white text-slate-900 font-semibold rounded-2xl hover:bg-blue-400 hover:text-white flex items-center gap-2">
-                    <i class="fas fa-paper-plane"></i> Hire Me
-                </a>
+                <a href="#case-study" class="hover:text-blue-400">Case Study</a>
+                <a href="#education" class="hover:text-blue-400">Education</a>
             </div>
         </div>
     </nav>
@@ -48,17 +41,17 @@
             <div class="space-y-8">
                 <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 rounded-3xl text-sm">
                     <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                    Open to AI Engineering Roles
+                    Open to AI Engineering Roles &middot; Available from Dec 2026
                 </div>
-                
+
                 <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter">
                     Dhinesh K<br>
                     <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">AI Developer</span>
                 </h1>
-                
+
                 <p class="text-xl text-slate-400 max-w-lg">
-                    Specialized in LLMs, RAG architectures, and scalable Python back-ends. 
-                    Bridging cutting-edge AI with real business impact.
+                    I build agentic AI systems and production Python back-ends: LangGraph workflows,
+                    LLM tool calling, RAG, and the guardrails that keep them reliable.
                 </p>
 
                 <div class="flex gap-4">
@@ -76,8 +69,9 @@
 
                 <div class="flex items-center gap-8 text-sm">
                     <div>
-                        <span class="block text-slate-400">Current Role</span>
-                        <span class="font-semibold">Junior AI Developer @ Maicrosys</span>
+                        <span class="block text-slate-400">Most recent role</span>
+                        <span class="font-semibold">AI Developer @ Maicrosys</span>
+                        <span class="block text-xs text-slate-500">May 2025 – Nov 2026</span>
                     </div>
                     <div class="h-10 w-px bg-slate-700"></div>
                     <div>
@@ -97,20 +91,21 @@
                                 <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
                                 <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
                             </div>
-                            <div class="text-xs text-slate-400 font-mono">app.py</div>
+                            <div class="text-xs text-slate-400 font-mono">refund_agent.py</div>
                         </div>
-                        <pre class="text-emerald-400 text-sm font-mono overflow-hidden"><code>from langchain import LLMChain
-from flask import Flask
+                        <pre class="text-emerald-400 text-sm font-mono overflow-hidden"><code>graph = StateGraph(RefundState)
+graph.add_node("lookup_order", lookup_order)
+graph.add_node("check_policy", check_policy)
+graph.add_node("escalate", human_escalation)
 
-app = Flask(__name__)
-
-@app.route('/generate')
-def generate():
-    return "AI-powered response from GPT-4 + RAG"</code></pre>
+# LLM down? Fall back to the
+# deterministic policy engine.
+graph.add_conditional_edges(
+    "check_policy", route_decision)</code></pre>
                     </div>
                 </div>
                 <div class="absolute -bottom-6 -right-6 bg-gradient-to-br from-purple-500 to-blue-500 text-white text-xs font-bold px-6 py-3 rounded-2xl shadow-xl">
-                    LLM + Flask in Production
+                    Agentic AI in Production
                 </div>
             </div>
         </div>
@@ -123,24 +118,27 @@ def generate():
                 <span class="uppercase tracking-widest text-blue-400 text-sm font-medium">WHO I AM</span>
                 <h2 class="text-5xl font-bold mt-3">AI Engineer with Business Brain</h2>
             </div>
-            
+
             <div class="prose prose-invert max-w-none text-lg leading-relaxed text-slate-300">
                 <p class="text-xl">
-                    With a specialized <strong>Diploma in Artificial Intelligence (Expert)</strong>, a BSc in Computer Science,
-                    and an MBA in International Business from the University of Greenwich, I offer a unique blend of
-                    technical engineering expertise and strategic business insight.
+                    I design and deploy agentic AI systems, LLM integrations, and scalable Python (Flask/FastAPI) back-ends.
+                    My background combines a <strong>Diploma in Artificial Intelligence (Expert)</strong>, a BSc in Computer Science,
+                    and an MBA in International Business from the University of Greenwich.
                 </p>
                 <p class="mt-6">
-                    I started as <strong>AI Developer Intern (Feb – Apr 2025)</strong> and am now <strong>Junior AI Developer at Maicrosys (Singapore/India)</strong>. 
-                    I architect and deploy full-stack AI applications using LLMs, prompt engineering, RAG pipelines, and custom ML features.
-                    My work includes building scalable Python + Flask back-ends, optimizing model latency, and delivering production-ready solutions.
+                    I joined Maicrosys as an <strong>AI Developer Intern (Feb – Apr 2025)</strong> and worked there as an
+                    <strong>AI Developer (May 2025 – Nov 2026)</strong>. My main work was the iVendGold production platform:
+                    back-end services and REST APIs for a vending machine management, payment, and digital gold rewards system,
+                    plus an AI refund agent built with LangGraph that handles post-payment vending failures.
                 </p>
                 <p class="mt-6">
-                    I am proficient in Linux-based development environments and use the <strong>Cursor AI tool</strong> daily to accelerate coding and debugging. 
-                    Beyond technical skills in TensorFlow, LangChain, and RAG, my Analyst background and MBA training help me build AI solutions that deliver real business impact.
+                    I work in Linux-based environments and use Cursor daily for coding and debugging. I care about
+                    AI that is safe to run in production: policy checks, duplicate prevention, human escalation,
+                    and deterministic fallbacks, not just a good demo.
                 </p>
                 <p class="mt-6">
-                    My previous experience in Singapore has strengthened my ability to collaborate in diverse global teams and explain complex AI concepts to non-technical stakeholders.
+                    My MBA and earlier work as an accountant help me connect AI work to business rules,
+                    and explain technical decisions to non-technical stakeholders.
                 </p>
             </div>
 
@@ -149,7 +147,7 @@ def generate():
                    class="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 hover:bg-white hover:text-slate-900 rounded-3xl font-medium transition-all">
                     <i class="fab fa-github"></i> Explore my code
                 </a>
-                <a href="#projects" 
+                <a href="#projects"
                    class="inline-flex items-center gap-2 px-8 py-4 border border-slate-700 hover:border-blue-400 rounded-3xl font-medium transition-all">
                     View Projects ↓
                 </a>
@@ -161,26 +159,27 @@ def generate():
     <section id="experience" class="py-24 bg-slate-950">
         <div class="max-w-6xl mx-auto px-6">
             <h2 class="text-4xl font-bold mb-12 text-center">Professional Journey</h2>
-            
+
             <div class="space-y-16">
-                <!-- Junior AI Developer -->
+                <!-- AI Developer -->
                 <div class="grid md:grid-cols-12 gap-8 card-hover bg-slate-900 rounded-3xl p-10">
                     <div class="md:col-span-4">
-                        <div class="text-emerald-400 font-medium">May 2025 – Present</div>
-                        <div class="text-2xl font-semibold mt-1">Junior AI Developer</div>
+                        <div class="text-emerald-400 font-medium">May 2025 – Nov 2026</div>
+                        <div class="text-2xl font-semibold mt-1">AI Developer</div>
                         <div class="text-slate-400">Maicrosys • Singapore / India</div>
+                        <div class="text-xs text-slate-500 mt-2">Notice period completes 30 Nov 2026</div>
                     </div>
                     <div class="md:col-span-8">
                         <ul class="space-y-4 text-slate-300">
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Architect and deploy full-stack AI applications using LLMs, RAG, and custom ML models</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Build scalable, secure Python + Flask back-ends with high availability</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Optimize inference latency through code reviews and algorithm tuning</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Proficient in Linux environments and Cursor AI tool for accelerated development workflows</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Research and implement SOTA advancements in NLP and Computer Vision</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Built Python/Flask back-end services and REST APIs for iVendGold, covering customer onboarding, transaction processing, and gold exchange workflows</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Designed and integrated an AI refund agent (LangGraph, LangChain, OpenAI, FastAPI) to handle post-payment vending machine failures</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Integrated third-party services for payments, rewards, and notifications on MongoDB and AWS-hosted infrastructure</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Troubleshot production issues and maintained back-end reliability; worked on latency and performance through code reviews and tuning</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Worked in Linux environments with Cursor to speed up coding and debugging; researched NLP and Computer Vision advances for internal AI tools</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <!-- AI Developer Intern -->
                 <div class="grid md:grid-cols-12 gap-8 card-hover bg-slate-900 rounded-3xl p-10">
                     <div class="md:col-span-4">
@@ -190,15 +189,15 @@ def generate():
                     </div>
                     <div class="md:col-span-8">
                         <ul class="space-y-4 text-slate-300">
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Built and integrated LLMs and custom ML features into full-stack applications</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Developed scalable Python + Flask back-ends with RESTful APIs</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Performed unit/integration testing and assisted in peer code reviews</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Supported RAG pipelines and prompt engineering for production use</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Built and integrated LLMs and custom ML features into full-stack applications using Python and Flask</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Collaborated on back-end development and system design for secure, scalable AI-driven services</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Performed unit and integration testing and assisted in peer code reviews</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Connected AI models to front-end components for a better user experience</li>
                         </ul>
                     </div>
                 </div>
-            
-                <!-- Analyst (unchanged) -->
+
+                <!-- Accountant -->
                 <div class="grid md:grid-cols-12 gap-8 card-hover bg-slate-900 rounded-3xl p-10">
                     <div class="md:col-span-4">
                         <div class="text-emerald-400 font-medium">Sep 2017 – Nov 2020</div>
@@ -207,9 +206,9 @@ def generate():
                     </div>
                     <div class="md:col-span-8">
                         <ul class="space-y-4 text-slate-300">
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Managed complex MySQL databases and advanced Excel analytics</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Delivered business intelligence reports for executive decision-making</li>
-                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Optimized data queries reducing reporting time significantly</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Managed data systems and kept data accurate using MySQL and advanced Excel</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Turned raw business data into reports and presentations for executive management</li>
+                            <li class="flex gap-4"><span class="text-blue-400 mt-1">•</span> Optimized data retrieval queries, cutting reporting turnaround time</li>
                         </ul>
                     </div>
                 </div>
@@ -222,46 +221,39 @@ def generate():
         <div class="max-w-6xl mx-auto px-6">
             <h2 class="text-4xl font-bold mb-12 text-center">Technical Arsenal</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                
+
                 <div class="bg-slate-800 p-8 rounded-3xl card-hover">
-                    <h3 class="font-semibold mb-6 text-blue-400">Generative AI</h3>
-                    <div class="space-y-3 text-sm">
-                        <div class="flex justify-between"><span>OpenAI API</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>LangChain &amp; RAG</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>Prompt Engineering</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>GPT-4 • Gemini • Claude</span><span class="text-emerald-400">Expert</span></div>
-                    </div>
-                </div>
-    
-                <div class="bg-slate-800 p-8 rounded-3xl card-hover">
-                    <h3 class="font-semibold mb-6 text-purple-400">ML &amp; Deep Learning</h3>
-                    <div class="space-y-3 text-sm">
-                        <div class="flex justify-between"><span>TensorFlow</span><span class="text-emerald-400">Advanced</span></div>
-                        <div class="flex justify-between"><span>Scikit-learn</span><span class="text-emerald-400">Advanced</span></div>
-                        <div class="flex justify-between"><span>NLP &amp; Computer Vision</span><span class="text-emerald-400">Advanced</span></div>
-                    </div>
-                </div>
-    
-                <div class="bg-slate-800 p-8 rounded-3xl card-hover">
-                    <h3 class="font-semibold mb-6 text-amber-400">Backend &amp; DevOps</h3>
+                    <h3 class="font-semibold mb-6 text-amber-400">Backend, Frontend &amp; DevOps</h3>
                     <div class="space-y-3 text-sm">
                         <div class="flex justify-between"><span>Python</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>Flask • REST APIs</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>Linux</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>Cursor AI Tool</span><span class="text-emerald-400">Expert</span></div>
+                        <div class="flex justify-between"><span>Flask • FastAPI • REST APIs</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>WebSockets</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>React • TypeScript</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>Linux • Cursor</span><span class="text-emerald-400">Advanced</span></div>
                         <div class="flex justify-between"><span>Docker • AWS • CI/CD</span><span class="text-emerald-400">Advanced</span></div>
                     </div>
                 </div>
-    
+
+                <div class="bg-slate-800 p-8 rounded-3xl card-hover">
+                    <h3 class="font-semibold mb-6 text-blue-400">Generative &amp; Agentic AI</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between"><span>LangGraph</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>Tool Calling • AI Agents</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>OpenAI API</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>Prompt Engineering</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>GPT-4 • Gemini • Claude</span><span class="text-emerald-400">Advanced</span></div>
+                    </div>
+                </div>
+
                 <div class="bg-slate-800 p-8 rounded-3xl card-hover">
                     <h3 class="font-semibold mb-6 text-rose-400">Data &amp; Analytics</h3>
                     <div class="space-y-3 text-sm">
-                        <div class="flex justify-between"><span>Pandas • NumPy</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>MySQL • MongoDB</span><span class="text-emerald-400">Expert</span></div>
-                        <div class="flex justify-between"><span>Power BI</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>Pandas • NumPy</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>MongoDB • MySQL</span><span class="text-emerald-400">Advanced</span></div>
+                        <div class="flex justify-between"><span>Power BI</span><span class="text-emerald-400">Intermediate</span></div>
                     </div>
                 </div>
-    
+
             </div>
         </div>
     </section>
@@ -275,114 +267,91 @@ def generate():
                     All projects on GitHub <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-                <!-- DiscountDost -->
-                <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-yellow-900 to-slate-800 flex items-center justify-center text-4xl">
-                        🪙
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-semibold text-xl">DiscountDost Gold Platform</h3>
-                
-                        <p class="text-slate-400 mt-3 line-clamp-3">
-                            Production-grade digital gold savings and loyalty platform featuring customer analytics,
-                            WhatsApp automation, invoice generation, gold purchases, and exchange workflows.
-                        </p>
-                
-                        <div class="mt-6 flex flex-wrap gap-2">
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Python</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Flask</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">MongoDB</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">AWS</span>
-                        </div>
-                
-                        <div class="mt-6">
-                            <a href="https://discountdost.com/gold"
-                               target="_blank"
-                               class="text-blue-400 hover:underline text-sm">
-                                View Live Project →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- iVendGold -->
                 <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-amber-900 to-slate-800 flex items-center justify-center text-4xl">
-                        💰
-                    </div>
+                    <div class="h-48 bg-gradient-to-br from-amber-900 to-slate-800 flex items-center justify-center text-4xl">💰</div>
                     <div class="p-8">
+                        <div class="text-xs text-amber-400 font-medium mb-2 uppercase tracking-widest">Production • Primary Project</div>
                         <h3 class="font-semibold text-xl">iVendGold</h3>
-                
-                        <p class="text-slate-400 mt-3 line-clamp-3">
-                            Digital gold investment and exchange platform with customer onboarding,
-                            gold exchange management, marketing automation, scheduled services,
-                            and scalable backend APIs.
+                        <p class="text-slate-400 mt-3">
+                            Cloud-based vending machine management, payment, and digital gold rewards platform.
+                            I built Flask back-end services and REST APIs for onboarding, transactions, gold exchange,
+                            and third-party integrations, and integrated an AI-powered refund workflow.
                         </p>
-                
+                        <p class="text-xs text-slate-500 mt-3">Proprietary: source code is not public. I can walk through the architecture and my work in an interview.</p>
                         <div class="mt-6 flex flex-wrap gap-2">
                             <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Python</span>
                             <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Flask</span>
                             <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">MongoDB</span>
                             <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">AWS</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">React</span>
                         </div>
-                
-                        <div class="mt-6">
-                            <a href="https://ivendgold.com"
-                               target="_blank"
-                               class="text-blue-400 hover:underline text-sm">
-                                View Live Project →
-                            </a>
+                        <div class="mt-6 flex gap-4">
+                            <a href="https://ivendgold.com" target="_blank" class="text-blue-400 hover:underline text-sm">View Live Project →</a>
+                            <a href="#case-study" class="text-blue-400 hover:underline text-sm">Case study</a>
                         </div>
                     </div>
                 </div>
-                <!-- AI Capstone Project -->
+
+                <!-- NovaMart AI Refund Agent -->
                 <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-cyan-900 to-slate-800 flex items-center justify-center text-4xl">
-                        🧠
-                    </div>
+                    <div class="h-48 bg-gradient-to-br from-indigo-900 to-slate-800 flex items-center justify-center text-4xl">🧾</div>
                     <div class="p-8">
-                        <h3 class="font-semibold text-xl">AI Capstone Project with Deep Learning</h3>
-                
-                        <p class="text-slate-400 mt-3 line-clamp-3">
-                            Developed and evaluated deep learning models using TensorFlow/Keras and PyTorch.
-                            Implemented image classification workflows, model training, performance evaluation,
-                            and deployment-ready architectures.
+                        <div class="text-xs text-blue-400 font-medium mb-2 uppercase tracking-widest">Agentic AI • Integrated in iVendGold</div>
+                        <h3 class="font-semibold text-xl">NovaMart AI Refund Agent</h3>
+                        <p class="text-slate-400 mt-3">
+                            Multi-step LangGraph agent with tool calling for customer lookup, order retrieval, and refund eligibility.
+                            Enforces refund policy, blocks duplicates, escalates high-value cases to a human, and falls back to a
+                            deterministic policy engine if the LLM is unavailable.
                         </p>
-                
                         <div class="mt-6 flex flex-wrap gap-2">
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">TensorFlow</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Keras</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">PyTorch</span>
-                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Deep Learning</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">LangGraph</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">OpenAI</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">FastAPI</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">React + TypeScript</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">WebSockets</span>
                         </div>
-                
-                        <div class="mt-6 flex gap-3">
-                            <a href="https://github.com/dhineshkannan6543/AI-Capstone-Project-with-Deep-Learning/blob/main/ai_capstone_keras_best_model.model.keras.ipynb"
-                               target="_blank"
-                               class="text-blue-400 hover:underline text-sm">
-                                Keras Project
-                            </a>
-                
-                            <a href="https://github.com/dhineshkannan6543/AI-Capstone-Project-with-Deep-Learning/blob/main/ai_capstone_pytorch_state_dict.pth.ipynb"
-                               target="_blank"
-                               class="text-blue-400 hover:underline text-sm">
-                                PyTorch Project
-                            </a>
+                        <div class="mt-6">
+                            <a href="https://github.com/dhineshkannan6543/novamart-ai-refund-agent" target="_blank" class="text-blue-400 hover:underline text-sm">View on GitHub →</a>
                         </div>
                     </div>
                 </div>
+
+                <!-- DiscountDost -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-yellow-900 to-slate-800 flex items-center justify-center text-4xl">🪙</div>
+                    <div class="p-8">
+                        <div class="text-xs text-amber-400 font-medium mb-2 uppercase tracking-widest">Production</div>
+                        <h3 class="font-semibold text-xl">DiscountDost Gold Platform</h3>
+                        <p class="text-slate-400 mt-3">
+                            Digital gold savings and loyalty platform. I developed back-end APIs, customer analytics modules,
+                            WhatsApp automation workflows, invoice generation, and reporting.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Python</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Flask</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">MongoDB</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">AWS</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Docker</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://discountdost.com/gold" target="_blank" class="text-blue-400 hover:underline text-sm">View Live Project →</a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- QA Bot -->
                 <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
                     <div class="h-48 bg-gradient-to-br from-violet-900 to-slate-800 flex items-center justify-center text-4xl">🤖</div>
                     <div class="p-8">
                         <div class="text-xs text-blue-400 font-medium mb-2 uppercase tracking-widest">IBM AI Engineering • 2026</div>
-                        <h3 class="font-semibold text-xl">QA Bot — RAG & LangChain</h3>
-                        <p class="text-slate-400 mt-3 line-clamp-3">
-                            PDF Question Answering Bot using full RAG pipeline — document loading, text splitting,
-                            WatsonX embeddings, ChromaDB vector store, and Gradio web interface.
+                        <h3 class="font-semibold text-xl">QA Bot — RAG &amp; LangChain</h3>
+                        <p class="text-slate-400 mt-3">
+                            PDF question answering bot with a full RAG pipeline: document loading, text splitting,
+                            WatsonX embeddings, ChromaDB vector store, and a Gradio web interface.
                         </p>
                         <div class="mt-6 flex flex-wrap gap-2">
                             <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">LangChain</span>
@@ -396,17 +365,110 @@ def generate():
                         </div>
                     </div>
                 </div>
+
+                <!-- AI Capstone Project -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-cyan-900 to-slate-800 flex items-center justify-center text-4xl">🧠</div>
+                    <div class="p-8">
+                        <div class="text-xs text-blue-400 font-medium mb-2 uppercase tracking-widest">IBM AI Engineering</div>
+                        <h3 class="font-semibold text-xl">AI Capstone Project with Deep Learning</h3>
+                        <p class="text-slate-400 mt-3">
+                            Deep learning models in TensorFlow/Keras and PyTorch: image classification workflows,
+                            model training, and performance evaluation.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">TensorFlow</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">Keras</span>
+                            <span class="text-xs bg-slate-800 px-4 py-1 rounded-full">PyTorch</span>
+                        </div>
+                        <div class="mt-6 flex gap-4">
+                            <a href="https://github.com/dhineshkannan6543/AI-Capstone-Project-with-Deep-Learning/blob/main/ai_capstone_keras_best_model.model.keras.ipynb" target="_blank" class="text-blue-400 hover:underline text-sm">Keras Project</a>
+                            <a href="https://github.com/dhineshkannan6543/AI-Capstone-Project-with-Deep-Learning/blob/main/ai_capstone_pytorch_state_dict.pth.ipynb" target="_blank" class="text-blue-400 hover:underline text-sm">PyTorch Project</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study -->
+    <section id="case-study" class="py-24 bg-slate-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="uppercase tracking-widest text-blue-400 text-sm font-medium">PRODUCTION AI WORKFLOW</span>
+                <h2 class="text-4xl font-bold mt-3">AI Refund Agent in iVendGold</h2>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-slate-800 rounded-3xl p-8">
+                    <h3 class="font-semibold text-blue-400 mb-3">The problem</h3>
+                    <p class="text-slate-300">
+                        A customer pays at a vending machine, but the product is not dispensed because of a coil jam,
+                        connectivity problem, or machine failure. They have been charged and received nothing.
+                        The goal was to automate refund assessment and handling instead of relying entirely on manual review.
+                        I worked on the back-end transaction workflows and on the agent's decision logic, tool integrations,
+                        policy validation, and failure handling.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-8">
+                    <h3 class="font-semibold text-purple-400 mb-3">How it works</h3>
+                    <p class="text-slate-300 mb-4">
+                        The platform uses React, Flask, MongoDB, and AWS. When a post-payment failure occurs, the refund
+                        workflow starts and a LangGraph agent coordinates these steps:
+                    </p>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Retrieve customer and transaction information</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Look up the order details</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Check refund eligibility against business policy</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Prevent duplicate refunds</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Decide whether to proceed automatically or escalate to a human</li>
+                    </ul>
+                    <p class="text-slate-300 mt-4">
+                        OpenAI handles reasoning and tool calling against back-end services. FastAPI runs the agent workflow,
+                        and WebSockets stream execution updates to a dashboard.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-8">
+                    <h3 class="font-semibold text-amber-400 mb-3">Quality, monitoring, and guardrails</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Policy-aware logic covers eligibility periods, final-sale restrictions, duplicate refund prevention, and high-value escalation</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> Decisions rely on back-end validation and transaction data, not only on the LLM's response</li>
+                        <li class="flex gap-4"><span class="text-blue-400">•</span> WebSocket execution logs show agent progress; human escalation covers cases that should not be automated</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-8">
+                    <h3 class="font-semibold text-rose-400 mb-3">A failure scenario and its permanent guardrail</h3>
+                    <p class="text-slate-300">
+                        If the LLM service goes down mid-refund, a purely LLM-driven workflow would stall refund decisions.
+                        I added a deterministic fallback policy engine so the essential business rules still run without the LLM,
+                        and duplicate refund prevention so the same transaction is never processed twice.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-8">
+                    <h3 class="font-semibold text-emerald-400 mb-3">Outcomes and limits</h3>
+                    <p class="text-slate-300">
+                        The workflow addresses a real operational problem by automating refund assessment, applying business rules,
+                        and supporting human escalation. I don't have verified numbers for refund processing time or cost savings,
+                        so I don't claim any. In an interview I can walk through the architecture and integration and separate what
+                        is deployed from further production enhancements.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Education -->
-    <section id="education" class="py-24 bg-slate-900">
+    <section id="education" class="py-24 bg-slate-950">
         <div class="max-w-6xl mx-auto px-6">
             <h2 class="text-4xl font-bold mb-12 text-center">Education &amp; Credentials</h2>
             <div class="max-w-2xl mx-auto space-y-10">
-                
-                <!-- Formal Education -->
-                <div class="mb-8">
+
+                <div>
                     <h3 class="text-blue-400 text-sm font-medium uppercase tracking-widest mb-4">Education</h3>
                     <div class="flex gap-8">
                         <div class="text-right w-40 shrink-0">
@@ -427,8 +489,7 @@ def generate():
                         </div>
                     </div>
                 </div>
-    
-                <!-- Certificates -->
+
                 <div>
                     <h3 class="text-blue-400 text-sm font-medium uppercase tracking-widest mb-4">Certificates</h3>
 
@@ -443,7 +504,16 @@ def generate():
                         </div>
                     </div>
 
-                    <!-- Existing Diploma -->
+                    <div class="flex gap-8 mt-8">
+                        <div class="text-right w-40 shrink-0">
+                            <div class="text-emerald-400">Apr 2026</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-xl">SEED-AI</div>
+                            <div class="text-slate-400">Deakin SME Research Centre, Deakin University, Australia</div>
+                        </div>
+                    </div>
+
                     <div class="flex gap-8 mt-8">
                         <div class="text-right w-40 shrink-0">
                             <div class="text-emerald-400">2024 – 2025</div>
@@ -453,18 +523,7 @@ def generate():
                             <div class="text-slate-400">OXI.AI.Academy, Coimbatore</div>
                         </div>
                     </div>
-
-                    <!-- SEED-AI Certificate -->
-                    <div class="flex gap-8">
-                        <div class="text-right w-40 shrink-0">
-                            <div class="text-emerald-400">Apr 2026</div>
-                        </div>
-                        <div>
-                            <div class="font-semibold text-xl">SEED-AI</div>
-                            <div class="text-slate-400">Deakin SME Research Centre, Deakin University, Australia</div>
-                        </div>
-                    </div>
-                </div>  
+                </div>
             </div>
         </div>
     </section>
@@ -473,16 +532,15 @@ def generate():
     <footer class="bg-black py-12 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-6 text-center">
             <div class="flex justify-center gap-8 text-3xl mb-8">
-                <a href="https://github.com/dhineshkannan6543" target="_blank" class="hover:text-blue-400"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/dhinesh-kannaiyan-665940214/" target="_blank" class="hover:text-blue-400"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/dhineshkannan6543" target="_blank" class="hover:text-blue-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dhinesh-kannaiyan-665940214/" target="_blank" class="hover:text-blue-400" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
             </div>
-            <p class="text-slate-400">© 2026 Dhinesh K • Built for AI opportunities worldwide</p>
+            <p class="text-slate-400">© 2026 Dhinesh K • Open to AI engineering roles worldwide</p>
             <p class="text-xs text-slate-500 mt-2">+91 9790683880 | dhineshkannan6543@gmail.com</p>
         </div>
     </footer>
 
     <script>
-        // Simple smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 if (this.getAttribute('href') !== '#') {
